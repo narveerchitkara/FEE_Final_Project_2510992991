@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Vault | Intelligence OS</title>
+    
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Notifications -->
+    <div id="toast">
+        <span id="t-icon">🪄</span> 
+        <span id="t-msg">Action Successful</span>
+    </div>
+    
+    <!-- Theme Toggle -->
+    <button class="theme-toggle-btn" onclick="toggleTheme()">🌓</button>
+    
+    <!-- Background Elements -->
+    <div class="mesh-bg"></div>
+    <div id="particle-container"></div>
+
+    <!-- AI Assistant Widget -->
+    <div id="ai-trigger" onclick="toggleAI()">🤖</div>
+    
+    <div id="ai-window">
+        <div class="ai-header">
+            <span>NEURAL CORE V4.2 [ONLINE]</span>
+            <span class="ai-close-btn" onclick="toggleAI()">×</span>
+        </div>
+        <div class="ai-chat" id="ai-chat-box">
+            <div class="ai-msg">I am the Neural Core. Global Node 01 active. How can I fortify your digital footprint today?</div>
+        </div>
+        <div class="ai-actions-container">
+            <button class="ai-action-btn" onclick="askAI('leak')">Scan Darkweb</button>
+            <button class="ai-action-btn" onclick="askAI('quantum')">Quantum Defense</button>
+            <button class="ai-action-btn" onclick="askAI('aes')">AES-256 Info</button>
+            <button class="ai-action-btn" onclick="askAI('node')">Node Status</button>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header>
+        <h1>Elite Vault</h1>
+        <div class="system-pulse">
+            <div class="pulse-dot"></div>
+            NEURAL NETWORK: STABLE | <span id="clock">00:00:00</span>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-item active" onclick="setMode('banking', this)">Banking</div>
+        <div class="nav-item" onclick="setMode('crypto', this)">Crypto</div>
+        <div class="nav-item" onclick="setMode('trading', this)">Trading</div>
+        <div class="nav-item" onclick="setMode('medical', this)">Medical</div>
+        <div class="nav-item" onclick="setMode('office', this)">Office</div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard">
+        
+        <!-- Primary Vault Control Card -->
+        <div class="card">
+            <div class="ai-chip">NEURAL SEED PROTOCOL ACTIVE</div>
+            
+            <h1 id="vTitle" style="margin:0; font-size: 28px;">Vault Interface</h1>
+            <p id="vSub" style="opacity:0.5; font-size:13px; margin-bottom: 25px;">Level 4 Encryption • Multi-Node Distribution</p>
+            
+            <input type="text" id="output" class="output-box" placeholder="Awaiting Input..." oninput="auditSecurity(this.value)">
+            
+            <div id="ai-status" style="font-family: monospace; font-size: 11px; color: var(--ai-glow); margin-bottom: 20px;">
+                > System Ready.
+            </div>
+            
+            <button class="btn-execute" onclick="generateWithAI()">
+                EXECUTE NEURAL GENERATION
+            </button>
+        </div>
+
+        <!-- Secondary Analytics Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Entropy Analysis -->
+            <div class="card compact">
+                <h3 class="card-title">AI Analysis</h3>
+                <div class="stat-item">
+                    <div class="stat-label">Entropy Density</div>
+                    <div class="stat-val" id="entropy-val">0%</div>
+                    <div id="entropy-bar"></div>
+                </div>
+                <div class="stat-item" style="margin-top:10px;">
+                    <div class="stat-label">Neural Probability (Predictability)</div>
+                    <div class="stat-val" id="predict-val">Low</div>
+                </div>
+            </div>
+
+            <!-- Security Forecast -->
+            <div class="card compact">
+                <h3 class="card-title">Security Forecast</h3>
+                <div id="security-msg" style="font-size: 12px; opacity: 0.8; line-height: 1.6;">
+                    Analyzing potential leak vectors...
+                </div>
+                <div id="leak-status" style="margin-top:10px; font-size: 10px; color: var(--success); font-weight: bold;">
+                    DARKWEB STATUS: SECURE
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Secure Logs -->
+        <div class="card compact">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin:0; font-size: 14px;">Secure Session Logs</h3>
+                <button class="btn-export" onclick="downloadHistory()">EXPORT LOGS</button>
+            </div>
+            <div id="history-list">
+                <div style="text-align: center; opacity: 0.3; font-size: 11px; padding: 20px;">
+                    No encrypted records in current session.
+                </div>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Site Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Core Network</h4>
+                <a href="#">Node Explorer</a>
+                <a href="#">Security Protocol</a>
+                <a href="#">Global Uptime</a>
+                <a href="#">Latency Check</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Privacy</h4>
+                <a href="#">Encryption Standards</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Protocol</a>
+                <a href="#">Service Agreement</a>
+            </div>
+            <div class="footer-col">
+                <h4>Developers</h4>
+                <a href="#">Vault API</a>
+                <a href="#">Documentation</a>
+                <a href="#">GitHub Repository</a>
+                <a href="#">Bug Bounty</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="mailto:support@elitevault.io">Emergency Email</a>
+                <a href="#">Ticket System</a>
+                <a href="#">AI Chat Guide</a>
+                <a href="#">Knowledge Base</a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 ELITE VAULT INTELLIGENCE OS • AES-256 COMPLIANT • END-TO-END ENCRYPTED
+        </div>
+    </footer>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
